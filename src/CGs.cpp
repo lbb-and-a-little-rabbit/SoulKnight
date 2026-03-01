@@ -1,12 +1,11 @@
 #include "CGs.h"
 
-CGs::CGs(sf::RenderWindow& window,int CGcount) : window(window),CGcount(CGcount),font("assets/fonts/uifont.ttf"),text(font) {}
+CGs::CGs(sf::RenderWindow& window,ProgramStatus& pgs) : window(window),pgs(pgs),font("assets/fonts/uifont.ttf"),text(font) {}
 
 void CGs::run(){
-    switch (CGcount){
+    switch (pgs.gameInformation.CGcount){
     case 0:{
-        BootCG();
-        
+        BootCG(); 
         break;
     }
     
@@ -17,8 +16,8 @@ void CGs::run(){
 
 void CGs::BootCG(){
     sf::Texture iconTex, logoTex;
-    if (!iconTex.loadFromFile("assets/textures/icon.png") ||
-        !logoTex.loadFromFile("assets/textures/logo.png"))
+    if (!iconTex.loadFromFile("assets/textures/logos/icon.png") ||
+        !logoTex.loadFromFile("assets/textures/logos/logo.png"))
     {
         std::cout << "Image load failed\n";
         exit(-1);
@@ -55,8 +54,10 @@ void CGs::BootCG(){
 
     while (window.isOpen()){
         while (const std::optional event = window.pollEvent()){
-            if (event->is<sf::Event::Closed>())
-                window.close();
+            if (event->is<sf::Event::Closed>()) {
+                pgs.gameStatus=GameStatus::Exit;
+                return;
+            }
         }
 
         float time = clock.getElapsedTime().asSeconds();
@@ -86,7 +87,11 @@ void CGs::BootCG(){
             text.setString("LBB GAMES");
             text.setPosition({500.f, 500.f});
         }
-        else break;
+        else {
+            pgs.gameStatus=GameStatus::Menu;
+            std::cout << "Menu\n";
+            break;
+        }
 
         // ===== 冲击放大 =====
         float pulse = 1.0f + 0.1f * sin(time * 3.0f);

@@ -10,6 +10,7 @@
 #include <algorithm>
 
 #include <cmath>
+#include <cstring>
 
 enum GameStatus{
     Exit,

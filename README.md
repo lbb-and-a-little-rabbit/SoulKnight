@@ -1,4 +1,4 @@
 ```bash
 cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build
-./build/SoulKnight.exe
+./build/SoulKnight.exe -CGtest

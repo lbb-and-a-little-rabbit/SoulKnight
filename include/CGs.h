@@ -4,12 +4,12 @@
 
 class CGs{
     sf::RenderWindow& window;
-    int CGcount=-1;
+    ProgramStatus& pgs;
     sf::Font font;
     sf::Text text;
 
 public:
-    CGs(sf::RenderWindow& window,int CGcount);
+    CGs(sf::RenderWindow& window,ProgramStatus& pgs);
     void run();
 
     void BootCG();
